@@ -14,9 +14,9 @@ namespace BagelCity.World
         [Header("Layout")]
         public int blocksX = 4;
         public int blocksZ = 4;
-        public float blockSize = 70f;
-        public float roadWidth = 16f;
-        public float sidewalkWidth = 3f;
+        public float blockSize = 44f;
+        public float roadWidth = 12f;
+        public float sidewalkWidth = 2.5f;
         public int seed = 1337;
 
         [Header("Materials")]
@@ -157,7 +157,7 @@ namespace BagelCity.World
                 float margin = 1.5f + (float)rng.NextDouble() * 2f;
                 float w = lot - margin * 2f;
                 float d = lot - margin * 2f;
-                float h = 10f + (float)rng.NextDouble() * 20f + centrality * (20f + (float)rng.NextDouble() * 45f);
+                float h = 7f + (float)rng.NextDouble() * 10f + centrality * (8f + (float)rng.NextDouble() * 26f);
                 var pos = centre + new Vector3((a - 0.5f) * lot, 0.2f + h / 2f, (b - 0.5f) * lot);
                 var mat = buildingMaterials[rng.Next(buildingMaterials.Length)];
                 Box("Building", root, pos, new Vector3(w, h, d), mat);
@@ -200,7 +200,7 @@ namespace BagelCity.World
 
         void BuildShop(Transform root, Vector3 centre)
         {
-            Box("ShopBody", root, centre + new Vector3(0, 4.2f, 0), new Vector3(26f, 8f, 18f), gold);
+            Box("ShopBody", root, centre + new Vector3(0, 3.2f, 0), new Vector3(20f, 6f, 13f), gold);
             Box("ShopGlass", root, centre + new Vector3(0, 2.5f, -9.05f), new Vector3(22f, 4f, 0.2f), glass, false);
             Box("ShopRoofSign", root, centre + new Vector3(0, 9.2f, -9f), new Vector3(16f, 2.4f, 0.6f), buildingMaterials[0], false);
             var counter = Box("BagelShopCounter", root, centre + new Vector3(0, 1.2f, -12f), new Vector3(6f, 1f, 1.5f), buildingMaterials[0]);

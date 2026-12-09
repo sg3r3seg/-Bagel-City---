@@ -25,7 +25,31 @@
   #start h1 { margin:0; font-size:min(12vw,84px); letter-spacing:.12em; color:var(--gold); }
   #start p { margin:10px 0; opacity:.85; }
   #start .tag { letter-spacing:.3em; font-size:14px; color:#fff; }
-  #start button { margin-top:24px; background:var(--gold); color:#000; border:0; padding:14px 40px; font-size:20px; font-weight:800; letter-spacing:.1em; cursor:pointer; }
+  #start button { display:block; margin-left:auto; margin-right:auto; margin-top:24px; background:var(--gold); color:#000; border:0; padding:14px 40px; font-size:20px; font-weight:800; letter-spacing:.1em; cursor:pointer; }
+  input { -webkit-user-select:text; user-select:text; touch-action:auto; }
+  #loading { position:fixed; inset:0; z-index:30; background:radial-gradient(circle at 50% 40%,#1a1500,#000 70%); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; transition:opacity .6s; touch-action:auto; }
+  #loading h1 { margin:0; font-size:min(12vw,84px); letter-spacing:.12em; color:var(--gold); }
+  #loading .tag { letter-spacing:.3em; font-size:13px; margin:8px 0 34px; }
+  #lbar { width:min(80vw,420px); height:8px; background:#222; border-radius:4px; overflow:hidden; }
+  #lfill { height:100%; width:0; background:linear-gradient(90deg,#8a6d12,var(--gold)); transition:width .25s; }
+  #lpct { margin-top:12px; font-size:14px; color:var(--gold); font-weight:700; }
+  #ltip { margin-top:26px; font-size:14px; opacity:.7; max-width:80vw; min-height:20px; }
+  #creator { position:fixed; inset:0; z-index:20; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.72); touch-action:auto; overflow:auto; }
+  .cwrap { display:flex; gap:22px; flex-wrap:wrap; justify-content:center; align-items:flex-start; padding:20px; max-width:980px; }
+  #previewBox { background:linear-gradient(#1b1b1f,#0a0a0c); border:1px solid var(--gold); }
+  #preview { width:300px; height:420px; display:block; touch-action:none; cursor:grab; }
+  .cpanel { width:min(92vw,520px); direction:rtl; background:rgba(10,10,12,.92); border:1px solid var(--gold); padding:18px 20px; }
+  .cpanel h2 { margin:0 0 4px; color:var(--gold); letter-spacing:.06em; }
+  .cpanel .sub { opacity:.6; font-size:13px; margin-bottom:12px; }
+  .crow { margin:10px 0; }
+  .crow label { display:block; font-size:13px; opacity:.8; margin-bottom:5px; }
+  .opts { display:flex; flex-wrap:wrap; gap:7px; }
+  .sw { width:30px; height:30px; border-radius:50%; border:2px solid #444; cursor:pointer; }
+  .sw.on { border-color:var(--gold); box-shadow:0 0 0 2px #000 inset, 0 0 8px var(--gold); }
+  .chip { padding:6px 13px; border:1px solid #555; border-radius:16px; font-size:14px; cursor:pointer; background:#151517; }
+  .chip.on { background:var(--gold); color:#000; border-color:var(--gold); font-weight:700; }
+  #cname { width:100%; padding:10px; font-size:17px; background:#151517; color:#fff; border:1px solid #555; direction:auto; }
+  .cbtn { margin-top:16px; width:100%; background:var(--gold); color:#000; border:0; padding:14px; font-size:19px; font-weight:800; letter-spacing:.08em; cursor:pointer; }
   #touch { display:none; }
   .touch #touch { display:block; }
   .btn { position:fixed; width:64px; height:64px; border-radius:50%; background:rgba(0,0,0,.5); border:2px solid var(--gold); color:var(--gold); font-weight:800; display:flex; align-items:center; justify-content:center; font-size:13px; }
@@ -50,12 +74,30 @@
   <div class="btn" id="bSprint" style="right:106px;bottom:50px">RUN</div>
   <div class="btn" id="bAct" style="right:30px;bottom:170px">E</div>
 </div>
-<div id="start">
+<div id="start" style="display:none">
   <h1>BAGEL CITY</h1>
   <p class="tag">YOUR CITY. YOUR LIFE. YOUR STORY.</p>
-  <p>עיר פתוחה לשחק בה · Explore Downtown, grab cash, buy a bagel</p>
-  <button id="play">PLAY</button>
-  <p style="font-size:12px;opacity:.55;margin-top:22px">Web preview · Phase 1 · Desktop: WASD + mouse · Mobile: touch controls</p>
+  <button id="resume">RESUME</button>
+  <button id="editChar" style="background:transparent;color:var(--gold);border:1px solid var(--gold)">עריכת דמות · EDIT CHARACTER</button>
+</div>
+<div id="creator">
+  <div class="cwrap">
+    <div id="previewBox"><canvas id="preview" width="600" height="840"></canvas></div>
+    <div class="cpanel">
+      <h2>יצירת דמות</h2>
+      <div class="sub">גרור את התצוגה כדי לסובב · CHARACTER CREATOR</div>
+      <div class="crow"><label>שם הדמות</label><input id="cname" maxlength="14" placeholder="Player" autocomplete="off"></div>
+      <div id="crows"></div>
+      <button class="cbtn" id="enter">ENTER BAGEL CITY · כניסה לעיר</button>
+    </div>
+  </div>
+</div>
+<div id="loading">
+  <h1>BAGEL CITY</h1>
+  <div class="tag">YOUR CITY. YOUR LIFE. YOUR STORY.</div>
+  <div id="lbar"><div id="lfill"></div></div>
+  <div id="lpct">0%</div>
+  <div id="ltip"></div>
 </div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module" src="./game.js"></script>
