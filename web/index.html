@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>BAGEL CITY</title>
+<style>
+  :root { --gold:#d4af37; --panel:rgba(0,0,0,.65); }
+  * { box-sizing:border-box; -webkit-user-select:none; user-select:none; touch-action:none; }
+  html,body { margin:0; height:100%; background:#000; overflow:hidden; font-family:system-ui,"Segoe UI",Arial,sans-serif; color:#fff; }
+  canvas { display:block; }
+  .hud { position:fixed; pointer-events:none; }
+  #brand { top:16px; left:20px; font-weight:800; letter-spacing:.2em; color:var(--gold); font-size:20px; }
+  #hint { top:46px; left:20px; font-size:12px; opacity:.6; max-width:60vw; }
+  #cash { top:14px; right:16px; background:var(--panel); border-bottom:2px solid var(--gold); padding:8px 18px; font-size:28px; font-weight:800; color:var(--gold); }
+  #street { top:14px; left:50%; transform:translateX(-50%); background:var(--panel); border-bottom:2px solid var(--gold); padding:8px 20px; font-size:18px; font-weight:700; letter-spacing:.08em; color:var(--gold); text-transform:uppercase; white-space:nowrap; transition:opacity .3s; }
+  #health { bottom:22px; left:20px; width:240px; height:26px; background:var(--panel); padding:3px; }
+  #healthbar { height:100%; background:#d83a3a; transition:width .2s; }
+  #healthtxt { position:absolute; left:12px; top:4px; font-size:13px; font-weight:700; }
+  #prompt { bottom:120px; left:50%; transform:translateX(-50%); background:var(--panel); padding:12px 24px; font-size:20px; font-weight:700; border:1px solid var(--gold); }
+  #notes { top:70px; right:16px; text-align:right; color:var(--gold); font-weight:700; }
+  #notes div { margin-bottom:4px; text-shadow:0 1px 3px #000; }
+  #clock { bottom:22px; right:20px; font-size:14px; opacity:.8; background:var(--panel); padding:4px 10px; }
+  #start { position:fixed; inset:0; background:radial-gradient(circle at 50% 40%,#1a1500,#000 70%); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; z-index:10; cursor:pointer; touch-action:auto; }
+  #start h1 { margin:0; font-size:min(12vw,84px); letter-spacing:.12em; color:var(--gold); }
+  #start p { margin:10px 0; opacity:.85; }
+  #start .tag { letter-spacing:.3em; font-size:14px; color:#fff; }
+  #start button { margin-top:24px; background:var(--gold); color:#000; border:0; padding:14px 40px; font-size:20px; font-weight:800; letter-spacing:.1em; cursor:pointer; }
+  #touch { display:none; }
+  .touch #touch { display:block; }
+  .btn { position:fixed; width:64px; height:64px; border-radius:50%; background:rgba(0,0,0,.5); border:2px solid var(--gold); color:var(--gold); font-weight:800; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  #stick { position:fixed; left:30px; bottom:70px; width:130px; height:130px; border-radius:50%; background:rgba(0,0,0,.35); border:2px solid rgba(212,175,55,.6); }
+  #knob { position:absolute; left:40px; top:40px; width:50px; height:50px; border-radius:50%; background:rgba(212,175,55,.8); }
+  .touch #health { bottom:220px; }
+  .touch #hint { display:none; }
+</style>
+</head>
+<body>
+<div id="brand" class="hud">BAGEL CITY</div>
+<div id="hint" class="hud">WASD move · Shift sprint · Ctrl walk · Space jump · E interact · Esc free mouse</div>
+<div id="cash" class="hud">$2,500</div>
+<div id="street" class="hud" style="opacity:0"></div>
+<div id="health" class="hud"><div id="healthbar" style="width:100%"></div><span id="healthtxt">HP 100 / 100</span></div>
+<div id="prompt" class="hud" style="display:none"></div>
+<div id="notes" class="hud"></div>
+<div id="clock" class="hud"></div>
+<div id="touch">
+  <div id="stick"><div id="knob"></div></div>
+  <div class="btn" id="bJump"  style="right:30px;bottom:90px">JUMP</div>
+  <div class="btn" id="bSprint" style="right:106px;bottom:50px">RUN</div>
+  <div class="btn" id="bAct" style="right:30px;bottom:170px">E</div>
+</div>
+<div id="start">
+  <h1>BAGEL CITY</h1>
+  <p class="tag">YOUR CITY. YOUR LIFE. YOUR STORY.</p>
+  <p>עיר פתוחה לשחק בה · Explore Downtown, grab cash, buy a bagel</p>
+  <button id="play">PLAY</button>
+  <p style="font-size:12px;opacity:.55;margin-top:22px">Web preview · Phase 1 · Desktop: WASD + mouse · Mobile: touch controls</p>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

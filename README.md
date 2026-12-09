@@ -24,3 +24,7 @@ Not yet built: traffic, pedestrians, vehicles, jobs, properties, multiplayer, mo
 4. Open `Assets/Scenes/Downtown.unity` and press Play.
 
 See BUILD_INSTRUCTIONS.md, DEVELOPMENT.md, CHANGELOG.md.
+
+## Play in the browser (Render)
+`web/` is a browser version of Downtown (three.js, no build step). It is deployed as a Render **static site** with publish directory `web`.
+Desktop: WASD + mouse · Mobile: on-screen joystick and buttons. The Unity project remains the main game; the web build is the shareable preview.
