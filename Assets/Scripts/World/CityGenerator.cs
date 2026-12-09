@@ -23,6 +23,16 @@ namespace BagelCity.World
         public Material asphalt, sidewalk, grass, lineMat, trunk, foliage, gold, glass;
         public Material[] buildingMaterials;
 
+        [Header("Street names")]
+        public string[] northSouthStreets =
+        {
+            "Bagel City Ave", "Bagel Mer City St", "Golden Bagel Blvd", "Sesame Way", "Cream Cheese Lane"
+        };
+        public string[] eastWestStreets =
+        {
+            "Bagel Mer City Blvd", "Bagel City Road", "Lox Street", "Poppy Seed Ave", "Baker's Row"
+        };
+
         public Transform SpawnPoint;
         const string RootName = "Generated";
 
@@ -67,6 +77,10 @@ namespace BagelCity.World
                 var centre = new Vector3(cx, 0, cz);
 
                 Box("Sidewalk", root, centre + Vector3.up * 0.1f, new Vector3(blockSize, 0.2f, blockSize), sidewalk);
+                BuildSign(root, centre, Vector3.left, StreetName(northSouthStreets, ix));
+                BuildSign(root, centre, Vector3.right, StreetName(northSouthStreets, ix + 1));
+                BuildSign(root, centre, Vector3.back, StreetName(eastWestStreets, iz));
+                BuildSign(root, centre, Vector3.forward, StreetName(eastWestStreets, iz + 1));
 
                 if (index == parkIndex) { parkCentre = centre; BuildPark(root, centre, rng); continue; }
                 if (index == shopIndex) { BuildShop(root, centre); continue; }
@@ -78,6 +92,51 @@ namespace BagelCity.World
             spawn.SetParent(root, false);
             spawn.position = parkCentre + new Vector3(0, 0.3f, -blockSize / 2f + 6f);
             SpawnPoint = spawn;
+        }
+
+        static string StreetName(string[] names, int i) =>
+            names != null && i >= 0 && i < names.Length ? names[i] : "Bagel City Street " + (i + 1);
+
+        /// <summary>Name of the street the world position is on (or next to); "" inside a block.</summary>
+        public string GetStreetAt(Vector3 world)
+        {
+            Vector3 p = transform.InverseTransformPoint(world);
+            float pitch = blockSize + roadWidth;
+            float totalX = blocksX * pitch + roadWidth;
+            float totalZ = blocksZ * pitch + roadWidth;
+            float x0 = -totalX / 2f + roadWidth / 2f;
+            float z0 = -totalZ / 2f + roadWidth / 2f;
+            int i = Mathf.Clamp(Mathf.RoundToInt((p.x - x0) / pitch), 0, blocksX);
+            int j = Mathf.Clamp(Mathf.RoundToInt((p.z - z0) / pitch), 0, blocksZ);
+            float dx = Mathf.Abs(p.x - (x0 + i * pitch));
+            float dz = Mathf.Abs(p.z - (z0 + j * pitch));
+            float reach = roadWidth / 2f + sidewalkWidth + 2f;
+            if (dx > reach && dz > reach) return "";
+            return dx <= dz ? StreetName(northSouthStreets, i) : StreetName(eastWestStreets, j);
+        }
+
+        void BuildSign(Transform root, Vector3 blockCentre, Vector3 dirToRoad, string text)
+        {
+            Vector3 basePos = blockCentre + dirToRoad * (blockSize / 2f - 0.8f);
+            var rot = Quaternion.LookRotation(-dirToRoad);
+            var sign = new GameObject("StreetSign: " + text).transform;
+            sign.SetParent(root, false);
+            sign.position = basePos;
+            Box("Pole", sign, basePos + Vector3.up * 1.7f, new Vector3(0.15f, 3f, 0.15f), buildingMaterials[4]);
+            var plate = Box("Plate", sign, basePos + Vector3.up * 3.2f, new Vector3(4.2f, 0.8f, 0.1f), buildingMaterials[4], false);
+            plate.transform.rotation = rot;
+
+            var tgo = new GameObject("Text");
+            tgo.transform.SetParent(sign, false);
+            tgo.transform.position = basePos + Vector3.up * 3.2f + dirToRoad * 0.08f;
+            tgo.transform.rotation = rot;
+            var tm = tgo.AddComponent<TextMesh>();
+            tm.text = text;
+            tm.anchor = TextAnchor.MiddleCenter;
+            tm.alignment = TextAlignment.Center;
+            tm.fontSize = 64;
+            tm.characterSize = 0.045f * (text.Length > 18 ? 0.8f : 1f);
+            tm.color = new Color(0.83f, 0.69f, 0.22f);
         }
 
         public void Clear()

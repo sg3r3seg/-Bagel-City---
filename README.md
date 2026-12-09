@@ -13,6 +13,7 @@ Implemented in code:
 - Interaction system (E): bagel shop (spend cash → heal), cash pickups
 - HUD: health, cash, prompts, notifications (black / gold / white)
 - Day/night cycle, URP setup tool
+- Named streets (street signs + current street in HUD): Bagel City Ave, Bagel Mer City St, ... (editable in CityGenerator)
 
 Not yet built: traffic, pedestrians, vehicles, jobs, properties, multiplayer, mobile controls (see roadmap in DEVELOPMENT.md).
 

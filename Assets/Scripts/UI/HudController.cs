@@ -3,6 +3,7 @@ using UnityEngine;
 using BagelCity.Economy;
 using BagelCity.Interaction;
 using BagelCity.Player;
+using BagelCity.World;
 
 namespace BagelCity.UI
 {
@@ -19,9 +20,10 @@ namespace BagelCity.UI
         class Note { public string text; public float until; }
         readonly List<Note> notes = new List<Note>();
         GUIStyle big, mid, small;
+        CityGenerator city;
 
         void OnEnable() { if (stats != null) stats.Message += OnMessage; }
-        void Start() { stats.Message += OnMessage; }
+        void Start() { stats.Message += OnMessage; city = FindFirstObjectByType<CityGenerator>(); }
         void OnDisable() { if (stats != null) stats.Message -= OnMessage; }
 
         void OnMessage(string t) { notes.Add(new Note { text = t, until = Time.time + 3f }); if (notes.Count > 5) notes.RemoveAt(0); }
@@ -55,6 +57,19 @@ namespace BagelCity.UI
             Fill(new Rect(W - 330, 74, 300, 2), Gold);
             big.normal.textColor = Gold;
             GUI.Label(new Rect(W - 330, 20, 285, 56), "$" + stats.Cash.ToString("N0"), big);
+
+            // Street name
+            if (city != null && controller != null)
+            {
+                string street = city.GetStreetAt(controller.transform.position);
+                if (!string.IsNullOrEmpty(street))
+                {
+                    Fill(new Rect(W / 2 - 220, 20, 440, 44), Panel);
+                    Fill(new Rect(W / 2 - 220, 62, 440, 2), Gold);
+                    mid.normal.textColor = Gold;
+                    GUI.Label(new Rect(W / 2 - 220, 20, 440, 44), street.ToUpper(), mid);
+                }
+            }
 
             // Health
             Fill(new Rect(30, H - 70, 340, 36), Panel);
