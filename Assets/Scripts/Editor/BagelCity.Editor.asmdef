@@ -1,0 +1,11 @@
+{
+  "name": "BagelCity.Editor",
+  "rootNamespace": "BagelCity.Editor",
+  "references": [
+    "BagelCity.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [ "Editor" ],
+  "excludePlatforms": [],
+  "autoReferenced": false
+}

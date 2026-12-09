@@ -1,0 +1,9 @@
+{
+  "name": "BagelCity.Runtime",
+  "rootNamespace": "BagelCity",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": true
+}
